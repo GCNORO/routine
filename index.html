@@ -159,7 +159,7 @@ function items(dow){
   if(gymDay) L.push({t:'06:45',x:'Walk 30 min',d:'Straight after the gym, while it is still cool. About 3,000 steps.',tag:'move'});
   if(dow===6) L.push({t:'07:30',x:'Walk 20 min',d:'After the strength session, while it is still cool. About 2,000 steps.',tag:'move'});
   if(dow===0) L.push({t:'07:00',x:'Walk 45 min (optional)',d:'Easy pace before it gets warm. About 4,500 steps.',tag:'move'});
-  L.push({t:wkend?'08:00':(gymDay?'07:20':'07:15'),x:'Protein smoothie',d:'Protein powder for 35–40 g real protein (check the label) · berries · 1 tbsp chia · 1 tbsp ground flax · water or unsweetened milk. Add the creatina 5 g here.',tag:'meal'});
+  L.push({t:wkend?'08:00':(gymDay?'07:20':'07:15'),x:'Protein smoothie',d:'Protein powder for 35–40 g real protein (check the label) · berries · 10 g chia · 7 g ground flax · water or unsweetened milk. Add the creatina 5 g here.',tag:'meal'});
   L.push({t:wkend?'08:00':(gymDay?'07:20':'07:15'),x:'Morning supplements',d:'Omega-3 ×2 with the smoothie · D3 + K2 ×1 once it arrives · Psyllium 5 g in its own big glass of water (it thickens a smoothie into gel)',tag:'supp'});
   if(String(dow)===String(load('mj',''))) L.push({t:'08:30',x:'Weekly injection',d:'Same day every week, dose as prescribed. Change it only when the doctor says so.',tag:'med',lab:'Medication'});
   if(!wkend) L.push({t:'09:00',x:'Move every hour at the desk',d:'3–5 min: 15–20 squats, stairs, desk push-ups, or walk during calls.',tag:'move'});
@@ -210,12 +210,12 @@ function render(){
 }
 const SNACKS=[
  ['≈20 g','Greek yogurt, plain, low fat','200 g with a few berries'],
- ['≈11 g','Edamame','1 cup, salt and lime or chile'],
+ ['≈11 g','Edamame','100 g shelled, salt and lime or chile'],
  ['≈25 g','Protein shake','1 scoop in water or unsweetened milk'],
  ['≈25 g','Tuna can + cucumber','In water, with lime, salt and Tajín'],
- ['≈12 g','Cottage cheese','½ cup with cucumber or tomato'],
+ ['≈12 g','Cottage cheese','110 g with cucumber or tomato'],
  ['≈11 g','Egg whites + 1 egg','Hard-boiled, salt and pepper'],
- ['≈7 g','Roasted chickpeas','½ cup, oven 200 °C, 30 min, paprika'],
+ ['≈7 g','Roasted chickpeas','80 g cooked, oven 200 °C, 30 min, paprika'],
  ['≈6 g','Almonds or walnuts','A small handful, about 25 g'],
  ['≈2 g','Jícama, cucumber, carrot sticks','Lime and chile, as much as you want']
 ];
@@ -234,7 +234,7 @@ function renderSteps(){
 }
 $('sgoal').addEventListener('change',e=>{save('sgoal',+e.target.value);renderSteps()});
 $('stp').addEventListener('input',e=>{const v=Math.max(0,Math.round(+e.target.value||0));save('s-'+key(sel),v);renderSteps()});
-const WEEKLY=[['fish','Fish (salmon, sardines)',3],['leg','Legumes',4],['str','Strength sessions',3],['hiit','HIIT sessions',1]];
+const WEEKLY=[['fish','Fish (robalo, pargo, sardines)',3],['leg','Legumes',4],['str','Strength sessions',3],['hiit','HIIT sessions',1]];
 function renderWeek(){
   const k='w-'+key(monday), w=load(k,{});
   $('weekly').innerHTML=WEEKLY.map(([id,name,n])=>'<div class="wk"><span><strong>'+name+'</strong><br><span style="color:var(--mute);font-size:14px">'+(w[id]||0)+' of '+n+'</span></span><div class="dots">'+[...Array(n)].map((_,j)=>'<button class="dot" data-w="'+id+'" data-j="'+j+'" aria-pressed="'+((w[id]||0)>j)+'" aria-label="'+name+' '+(j+1)+'"></button>').join('')+'</div></div>').join('');
